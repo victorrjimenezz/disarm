@@ -52,9 +52,15 @@ int main(void) {
     TEST(0x3ca0f800, DA64I_STR_REG_FP, "str q0, [x0, x0, sxtx #4]")
     TESTF(DA64_HAVE_CSSC, 0x5ac01800, DA64I_CTZ, "ctz w0, w0")
     TESTF(DA64_HAVE_CSSC, 0x5ac01c00, DA64I_CNT, "cnt w0, w0")
-    TESTF(DA64_HAVE_LSE, 0x08207c1e, DA64I_CASP, "cas w0, w1, w30, wzr, [x0]")
+    TESTF(DA64_HAVE_LSE, 0x08207c1e, DA64I_CASP, "casp w0, w1, w30, wzr, [x0]")
     TESTF(DA64_HAVE_LSE, 0x08207c1f, DA64I_UNKNOWN, "") // Rt must be even
     TESTF(DA64_HAVE_LSE, 0x08217c1e, DA64I_UNKNOWN, "") // Rs must be even
+    TESTF(DA64_HAVE_LSE, 0x48207c82, DA64I_CASP, "casp x0, x1, x2, x3, [x4]")
+    TESTF(DA64_HAVE_LSE, 0x0860fc82, DA64I_CASPAL, "caspal w0, w1, w2, w3, [x4]")
+    TEST(0x887f0440, DA64I_LDXPW, "ldxp w0, w1, [x2]")
+    TEST(0xc87f0440, DA64I_LDXPX, "ldxp x0, x1, [x2]")
+    TEST(0x88230440, DA64I_STXPW, "stxp w3, w0, w1, [x2]")
+    TEST(0xc8238440, DA64I_STLXPX, "stlxp w3, x0, x1, [x2]")
     TESTF(DA64_HAVE_BF16, 0x1e634020, DA64I_BFCVT, "bfcvt h0, s1")
   // clang-format on
 
